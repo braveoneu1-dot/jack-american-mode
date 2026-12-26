@@ -1,37 +1,29 @@
-# Jack American Mode
+# Chat with Jack
 
-Yuichi's advanced English-only voice coaching app, hosted on ChatGPT Sites.
+A simple chat app. Open it and you are already talking with Jack. You can type in English, Japanese, or a mix. Jack answers in casual American English, and you can tap Hear Jack to play his reply in his own voice.
 
-## Backup status
+The live app is hosted on ChatGPT Sites. This GitHub repo is a source backup. Changing GitHub does not update the live site by itself.
 
-Source imported from `jack-american-mode-source-backup-2026-10-12.zip` on October 15, 2026. The export identifies Site version 16 and source commit `2c3b41d7b2dca781d4b0ffdc6acbab3cacc0feab`. Today's deployed version has not been compared with this export.
+## What you need on the live site
 
-## Files explained
+Keep these in the Site's secret settings. Do not put the real keys in this repo.
 
-| Path | Purpose |
-| --- | --- |
-| `worker/index.js` | Application, screens, API handlers and voice integration |
-| `db/schema.ts` | Database structure |
-| `drizzle/` | Database migrations |
-| `scripts/` | Build, validation and smoke checks |
-| `.env.example` | Configuration names; no real API keys |
-| `.openai/hosting.json` | Sites hosting configuration |
-| `BACKUP_README.md` | Original export provenance and instructions |
+- `DEEPSEEK_API_KEY` or `ANTHROPIC_API_KEY` so Jack can reply
+- `ELEVENLABS_API_KEY` so Hear Jack can play his cloned voice
 
-## Verify locally
+Leave `ELEVENLABS_VOICE_ID` blank to use Jack's cloned voice.
 
-With Node.js and Bash installed:
+## Put a change on the live site
+
+1. Open ChatGPT and go to Sites.
+2. Open Jack: American Mode.
+3. Ask ChatGPT to apply the change, save a version, and publish it.
+4. Open the live site and send Jack a message.
+
+## Check the source
 
 ```sh
 npm run build
 npm run validate
 node scripts/smoke.mjs
 ```
-
-No third-party npm dependencies are declared. Keep real credentials in the hosting platform's secret store. A source backup does not restore API credits, runtime database contents, or hosting bindings. Sites and GitHub do not automatically synchronize.
-
-## Other active apps
-
-- [Yuichi AI Terminal](https://github.com/braveoneu1-dot/yuichi-ai-terminal)
-- [Household Finance / Harbor](https://github.com/braveoneu1-dot/household-finance-app)
-- [Jackの英語ジャッジ](https://github.com/braveoneu1-dot/jack-english-judge)
