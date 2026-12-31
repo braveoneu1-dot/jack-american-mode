@@ -7,6 +7,8 @@ assert.equal(page.status, 200);
 const pageText = await page.text();
 assert.match(pageText, /Chat with Jack/);
 assert.match(pageText, /Hear Jack/);
+assert.match(pageText, /og:title/);
+assert.match(pageText, /\/og\.jpg/);
 assert.match(pageText, /\/api\/chat/);
 assert.match(pageText, /\/api\/speech/);
 assert.match(pageText, /apple-mobile-web-app-capable/);
@@ -28,6 +30,9 @@ assert.equal(manifest.short_name, "Jack");
 const iconResponse = await worker.fetch(new Request("https://example.test/app-icon-v4-180.png"), {}, {});
 assert.equal(iconResponse.status, 200);
 assert.equal(iconResponse.headers.get("content-type"), "image/png");
+const ogResponse = await worker.fetch(new Request("https://example.test/og.jpg"), {}, {});
+assert.equal(ogResponse.status, 200);
+assert.equal(ogResponse.headers.get("content-type"), "image/jpeg");
 
 const health = await worker.fetch(new Request("https://example.test/api/health"), {}, {});
 assert.deepEqual(await health.json(), { ready: false, voice: false });
